@@ -20,7 +20,7 @@ export default function Navbar() {
         </div>
         <div className="mobile-nav-actions">
           <a href="/proposal" className="mobile-nav-link">상품 소개서</a>
-          <a href="/portfolio" className="mobile-nav-link">포트폴리오</a>
+          <a href="/portfolio" className="mobile-nav-link" style={{ display: 'none' }}>포트폴리오</a>
         </div>
       </div>
     </nav>

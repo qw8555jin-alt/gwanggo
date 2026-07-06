@@ -1,6 +1,15 @@
 import React from 'react';
 import ContactButton from '../components/ContactButton';
 import Link from 'next/link';
+import PortfolioCoverflow, { PortfolioItem } from '@/components/PortfolioCoverflow';
+
+const portfolioItems: PortfolioItem[] = [
+  { id: '1', title: '거북목 교정', video: '/portfolio_videos/피트니스/거북목 포트폴리오.mp4', fallbackClass: 'fallback-1' },
+  { id: '2', title: '도쿄맛집', video: '/portfolio_videos/음식/도쿄맛집.mp4', fallbackClass: 'fallback-2' },
+  { id: '3', title: '인테리어', video: '/portfolio_videos/인테리어/인테리어2.mp4', fallbackClass: 'fallback-3' },
+  { id: '4', title: '네일아트', video: '/portfolio_videos/뷰티/네일아트 포트폴리오.mp4', fallbackClass: 'fallback-4' },
+  { id: '5', title: '외국인맛집', video: '/portfolio_videos/음식/외국인맛집 포트폴리오.mp4', fallbackClass: 'fallback-5' },
+];
 
 export default function Home() {
   return (
@@ -32,11 +41,34 @@ export default function Home() {
             숏폼 콘텐츠를 만듭니다.
           </p>
           <div className="fade-in delay-2 hero-buttons" style={{ display: 'flex', gap: '16px', justifyContent: 'center' }}>
+            <a 
+              href="http://pf.kakao.com/_kxdmxfX/chat" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="btn bp"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: '11px 26px',
+                fontSize: '12px',
+                fontFamily: 'Pretendard, sans-serif',
+                color: '#FFFFFF',
+                backgroundColor: 'transparent',
+                border: '1px solid #FFFFFF',
+                borderRadius: '999px',
+                textDecoration: 'none',
+                height: '42px',
+                boxSizing: 'border-box'
+              }}
+            >
+              지금 시작하기
+            </a>
             <Link 
               href="/portfolio"
               className="btn" 
               style={{ 
-                display: 'flex',
+                display: 'none',
                 alignItems: 'center',
                 justifyContent: 'center',
                 width: '126px',
@@ -69,26 +101,26 @@ export default function Home() {
       {/* 2. 핵심 솔루션 제안 */}
       <section id="solution" className="section container">
         <h2 className="section-title">매출 + 브랜딩 + 바이럴<br/>3마리 토끼를 잡는 <span className="text-primary">숏폼 공식</span></h2>
-        <p className="section-subtitle">웹사이트 구매 전환율을 극대화하는 원피드마케팅만의 제작 솔루션</p>
+        <p className="section-subtitle">구매 전환율을 극대화하는 원피드마케팅만의 제작 솔루션</p>
         
         <div className="process-grid" style={{ marginTop: '40px' }}>
           <div className="process-step">
-            <div className="process-icon">🎣</div>
+            <div className="process-icon" style={{ fontSize: '1.5rem', fontWeight: '800', fontStyle: 'italic', color: 'var(--primary)', border: 'none', background: 'transparent' }}>01</div>
             <h4 className="process-title">초반 3초 후킹 카피</h4>
             <p className="process-desc">이탈을 막고 시선을 사로잡는 강력한 카피라이팅</p>
           </div>
           <div className="process-step">
-            <div className="process-icon">✨</div>
+            <div className="process-icon" style={{ fontSize: '1.5rem', fontWeight: '800', fontStyle: 'italic', color: 'var(--primary)', border: 'none', background: 'transparent' }}>02</div>
             <h4 className="process-title">브랜드 무드</h4>
             <p className="process-desc">단순 B급 감성이 아닌 브랜드의 아이덴티티 유지</p>
           </div>
           <div className="process-step">
-            <div className="process-icon">🛍️</div>
+            <div className="process-icon" style={{ fontSize: '1.5rem', fontWeight: '800', fontStyle: 'italic', color: 'var(--primary)', border: 'none', background: 'transparent' }}>03</div>
             <h4 className="process-title">상세페이지 정보 전달</h4>
             <p className="process-desc">실제 구매에 필요한 소구점과 제품 스펙 안내</p>
           </div>
           <div className="process-step">
-            <div className="process-icon">📸</div>
+            <div className="process-icon" style={{ fontSize: '1.5rem', fontWeight: '800', fontStyle: 'italic', color: 'var(--primary)', border: 'none', background: 'transparent' }}>04</div>
             <h4 className="process-title">TPO 맞춤 전속 모델</h4>
             <p className="process-desc">타겟 고객과 공감대를 형성하는 맞춤형 모델 캐스팅</p>
           </div>
@@ -149,36 +181,35 @@ export default function Home() {
       </section>
 
       {/* 5. 타겟 고객 및 인프라 */}
-      <section className="section" style={{ background: 'linear-gradient(180deg, #ffffff 0%, #f9f9f9 100%)' }}>
+      <section className="section">
         <div className="container">
           <h2 className="section-title">이런 브랜드에게 <span className="text-primary">반드시 필요합니다</span></h2>
           <p className="section-subtitle">단순 대행사가 아닌 자체 프리미엄 인프라를 바탕으로 실행합니다.</p>
           
           <div className="pricing-grid">
             <div className="panel" style={{ padding: '40px', textAlign: 'left' }}>
-              <h3 style={{ fontSize: '1.4rem', marginBottom: '24px' }}>🎯 맞춤 타겟 고객</h3>
+              <h3 style={{ fontSize: '1.4rem', marginBottom: '24px' }}>맞춤 타겟 고객</h3>
               <ul style={{ listStyle: 'none', padding: 0 }}>
-                <li style={{ marginBottom: '16px', fontSize: '1.1rem', color: 'var(--text-light)' }}>✓ 플랫폼 의존도를 낮추고 자사몰을 성장시키고 싶은 브랜드</li>
-                <li style={{ marginBottom: '16px', fontSize: '1.1rem', color: 'var(--text-light)' }}>✓ 단순 인플루언서 마케팅 효율에 한계를 느낀 브랜드</li>
-                <li style={{ marginBottom: '16px', fontSize: '1.1rem', color: 'var(--text-light)' }}>✓ 고품질의 숏폼을 대량으로 제작할 리소스가 부족한 브랜드</li>
+                <li style={{ marginBottom: '16px', fontSize: '1.1rem', color: 'var(--foreground)' }}>✓ 플랫폼 의존도를 낮추고 자사몰을 성장시키고 싶은 브랜드</li>
+                <li style={{ marginBottom: '16px', fontSize: '1.1rem', color: 'var(--foreground)' }}>✓ 단순 인플루언서 마케팅 효율에 한계를 느낀 브랜드</li>
+                <li style={{ marginBottom: '16px', fontSize: '1.1rem', color: 'var(--foreground)' }}>✓ 고품질의 숏폼을 대량으로 제작할 리소스가 부족한 브랜드</li>
               </ul>
             </div>
             <div className="panel" style={{ padding: '40px', textAlign: 'left' }}>
-              <h3 style={{ fontSize: '1.4rem', marginBottom: '24px' }}>🏢 압도적 자체 인프라</h3>
+              <h3 style={{ fontSize: '1.4rem', marginBottom: '24px' }}>압도적 자체 인프라</h3>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
                 <span style={{ background: 'var(--secondary)', color: 'var(--foreground)', padding: '8px 16px', borderRadius: '20px', fontSize: '0.95rem' }}># 다수의 전속 모델</span>
-                <span style={{ background: 'var(--secondary)', color: 'var(--foreground)', padding: '8px 16px', borderRadius: '20px', fontSize: '0.95rem' }}># 자체 프리미엄 스튜디오</span>
                 <span style={{ background: 'var(--secondary)', color: 'var(--foreground)', padding: '8px 16px', borderRadius: '20px', fontSize: '0.95rem' }}># 트렌드 분석 기획팀</span>
                 <span style={{ background: 'var(--secondary)', color: 'var(--foreground)', padding: '8px 16px', borderRadius: '20px', fontSize: '0.95rem' }}># 퍼포먼스 전문 편집팀</span>
               </div>
-              <p style={{ marginTop: '24px', color: 'var(--text-muted)', lineHeight: '1.6' }}>외부 대행 없이 모든 기획과 촬영, 편집이 자체적으로 이루어져 신속한 피드백 반영과 압도적인 퀄리티를 보장합니다.</p>
+              <p style={{ marginTop: '24px', color: 'var(--foreground)', lineHeight: '1.6' }}>실행사로써 모든 기획과 촬영, 편집이 자체적으로 이루어져 신속한 피드백 반영과 압도적인 퀄리티를 보장합니다.</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* 6. 중장기 서비스 로드맵 */}
-      <section className="section section-bg-gray" style={{ background: 'linear-gradient(135deg, #fff9f5 0%, #f4f5f7 100%)' }}>
+      <section className="section section-bg-gray">
         <div className="container">
           <h2 className="section-title">중장기 파트너십 <span className="text-primary">로드맵</span></h2>
         <p className="section-subtitle">브랜드 고유의 메시지를 찾아내고 각인시키는 체계적인 프로세스</p>
@@ -215,24 +246,34 @@ export default function Home() {
           <p className="section-subtitle">합리적이고 투명한 프라이싱으로 비즈니스 성장을 지원합니다.</p>
           
           <div className="pricing-grid">
-            <div className="pricing-card popular">
-              <h3 className="pkg-title">풀 패키지 (A / B / 단일)</h3>
-              <p className="pkg-desc">기획부터 맞춤 모델 섭외, 스튜디오 촬영, 편집까지 올인원 제공</p>
-              <div className="pkg-price" style={{ fontSize: '2rem' }}>월 150만원<span>부터</span></div>
+            <div className="pricing-card">
+              <h3 className="pkg-title">올인원_셀프촬영</h3>
+              <p className="pkg-desc">기획+촬영+모델섭외+편집+제작 올인원 서비스<br/>모델이 TPO에 맞춰 셀프촬영</p>
+              <div className="pkg-price" style={{ fontSize: '2rem' }}>120만원<span> / 3편</span></div>
               <ul className="pkg-features">
-                <li>전속 모델 매칭</li>
-                <li>자체 스튜디오 촬영 포함</li>
-                <li>Meta, TikTok 등 매체 최적화</li>
+                <li>모델 1명 섭외</li>
+                <li>영상당 1회 수정</li>
+                <li>40초 이내 영상</li>
+              </ul>
+            </div>
+            <div className="pricing-card popular">
+              <h3 className="pkg-title">올인원_스튜디오촬영</h3>
+              <p className="pkg-desc">기획+촬영+모델섭외+편집+제작 올인원 서비스<br/>스튜디오+촬영팀이 추가 섭외됩니다.</p>
+              <div className="pkg-price" style={{ fontSize: '2rem' }}>160만원<span> / 3편</span></div>
+              <ul className="pkg-features">
+                <li>모델 및 스튜디오 섭외</li>
+                <li>영상당 1회 수정</li>
+                <li>40초 이내 영상</li>
               </ul>
             </div>
             <div className="pricing-card">
-              <h3 className="pkg-title">재가공 패키지 (C / D / E)</h3>
-              <p className="pkg-desc">보유하신 사진이나 기존 영상 소스를 고효율 숏폼으로 재탄생</p>
-              <div className="pkg-price" style={{ fontSize: '2rem' }}>월 90만원<span>부터</span></div>
+              <h3 className="pkg-title">기획+편집</h3>
+              <p className="pkg-desc">보유하신 이미지나 영상 소스를<br/>당사에서 기획+편집하여 퍼포먼스 소재로 제작</p>
+              <div className="pkg-price" style={{ fontSize: '2rem' }}>66만원<span> / 3편</span></div>
               <ul className="pkg-features">
-                <li>초가성비 퍼포먼스 캠페인</li>
                 <li>기존 자산 200% 활용</li>
-                <li>빠른 기획 및 편집 속도</li>
+                <li>영상당 1회 수정</li>
+                <li>40초 이내 영상</li>
               </ul>
             </div>
           </div>
@@ -242,6 +283,17 @@ export default function Home() {
               상품 소개서 보기
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Portfolio Coverflow Section */}
+      <section className="section section-dark" style={{ background: '#0a0a0a', color: '#fff', paddingTop: '160px', paddingBottom: '160px' }}>
+        <div className="container" style={{ textAlign: 'center' }}>
+          <h2 className="section-title" style={{ color: '#fff', marginBottom: '16px' }}>
+            대표님들의 컨셉에 맞춘<br/>
+            <span className="text-primary">전환형 콘텐츠를 제작합니다</span>
+          </h2>
+          <PortfolioCoverflow items={portfolioItems} autoPlayInterval={5000} />
         </div>
       </section>
 
